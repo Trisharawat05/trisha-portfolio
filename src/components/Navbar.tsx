@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/portfolio";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -13,11 +14,11 @@ export function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("/#home");
+  const [activeSection, setActiveSection] = useState<string>("/#services");
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 16);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -25,17 +26,15 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!isHome) {
-      return;
-    }
+    if (!isHome) return;
 
     const sectionIds = NAV_LINKS.map((item) => item.href.replace("/#", ""));
     let rafId = 0;
 
     const updateActiveSection = () => {
       rafId = 0;
-      if (window.scrollY < 80) {
-        setActiveSection("/#home");
+      if (window.scrollY < 160) {
+        setActiveSection("");
         return;
       }
 
@@ -43,11 +42,11 @@ export function Navbar() {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 60;
       if (nearBottom) {
-        setActiveSection("/#contact");
+        setActiveSection("/#hire");
         return;
       }
 
-      let current = `/#${sectionIds[0]}`;
+      let current = "";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -82,59 +81,62 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const effectiveActiveSection = isHome ? activeSection : "/#services";
+  const effectiveActive = isHome
+    ? activeSection
+    : pathname.startsWith("/projects")
+      ? "/#projects"
+      : pathname.startsWith("/services")
+        ? "/#services"
+        : "";
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-slate-400/12 bg-[#080B16]/85 backdrop-blur-xl shadow-[0_12px_40px_rgba(8,11,22,0.58)]"
-          : "border-b border-transparent bg-[#080B16]/45 backdrop-blur-md"
+          ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md"
+          : "border-b border-transparent bg-[var(--bg-primary)]/70 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Brand */}
         <Link
-          href="/#home"
-          className="group inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-          aria-label="TRISHA.DEV Home"
+          href="/#top"
+          className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          aria-label={`${SITE_CONFIG.name} — Home`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/35 bg-gradient-to-br from-[#8B5CF6]/25 to-[#3B82F6]/20 shadow-[0_0_20px_rgba(139,92,246,0.22)] transition-transform duration-300 group-hover:scale-105">
-            <Sparkles className="h-4 w-4 text-sky-300" aria-hidden="true" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] font-mono text-xs font-bold text-[var(--text-main)]">
+            TR
           </span>
-          <div className="flex flex-col">
-            <span className="font-display text-lg font-bold leading-none tracking-wider text-[#F8FAFC]">
-              TRISHA
-              <span className="bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] bg-clip-text text-transparent">
-                .DEV
-              </span>
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="font-display text-sm font-bold tracking-tight text-[var(--text-main)] sm:text-base">
+              {SITE_CONFIG.name}
             </span>
-            <span className="mt-0.5 hidden font-mono text-[9px] uppercase tracking-[0.16em] text-[#94A3B8] sm:block">
-              Creative &amp; Tech Studio
+            <span className="hidden font-mono text-[11px] text-[var(--text-muted)] lg:inline">
+              / {SITE_CONFIG.brand}
             </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Nav */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => {
-            const isActive = effectiveActiveSection === link.href;
+            const isActive = effectiveActive === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                className={`relative whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:px-3 ${
                   isActive
-                    ? "text-[#F8FAFC]"
-                    : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                    ? "text-[var(--text-main)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 }`}
               >
                 {link.label}
                 {isActive ? (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]"
+                    layoutId="nav-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent)]"
                   />
                 ) : null}
               </Link>
@@ -142,16 +144,16 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Highlighted CTA + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Actions */}
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
           <Link
-            href="/#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] p-[1px] shadow-[0_0_24px_rgba(139,92,246,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(59,130,246,0.45)]"
+            href="/#hire"
+            className="hidden shrink-0 whitespace-nowrap sm:inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-[11px] bg-[#101528]/90 px-4 py-2 text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-transparent">
-              Hire Me
-              <ArrowUpRight className="h-4 w-4 text-sky-300" aria-hidden="true" />
-            </span>
+            Start a Project
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
           <button
@@ -160,18 +162,18 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-400/20 bg-[#121A30]/80 text-[#F8FAFC] transition-colors hover:border-sky-400/50 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-main)] transition-colors hover:border-[var(--border-strong)] md:hidden"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.nav
@@ -180,51 +182,39 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-slate-400/12 bg-[#101528]/95 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md md:hidden"
           >
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
               {NAV_LINKS.map((link) => {
-                const isActive = effectiveActiveSection === link.href;
+                const isActive = effectiveActive === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "border border-violet-500/30 bg-[#121A30] text-[#F8FAFC]"
-                        : "text-[#94A3B8] hover:bg-[#121A30]/60 hover:text-[#F8FAFC]"
+                        ? "bg-[var(--bg-secondary)] text-[var(--text-main)]"
+                        : "text-[var(--text-muted)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-main)]"
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                     ) : null}
                   </Link>
                 );
               })}
 
-              <div className="mt-3 flex flex-col gap-2 border-t border-slate-400/12 pt-3">
-                <Link
-                  href="/#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.3)]"
-                >
-                  Hire Me
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href={SITE_CONFIG.links.fiverr}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-400/20 bg-[#121A30] px-4 py-2.5 text-sm font-medium text-[#F8FAFC]"
-                >
-                  Visit Fiverr Profile
-                  <ArrowUpRight className="h-4 w-4 text-sky-300" aria-hidden="true" />
-                </a>
-              </div>
+              <Link
+                href="/#hire"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                Start a Project
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </motion.nav>
         ) : null}

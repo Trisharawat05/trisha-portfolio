@@ -1,18 +1,17 @@
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
+import { CredentialsSection } from "@/components/CredentialsSection";
 import { Footer } from "@/components/Footer";
-import { FreelanceConversionSection } from "@/components/FreelanceConversionSection";
 import { Hero } from "@/components/Hero";
+import { HireSection } from "@/components/HireSection";
 import {
   AmbientBackground,
   MotionProvider,
 } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
-import { ProcessSection } from "@/components/ProcessSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TechStackSection } from "@/components/TechStackSection";
-import { WhyWorkWithMeSection } from "@/components/WhyWorkWithMeSection";
 
 export default function Home() {
   return (
@@ -22,13 +21,12 @@ export default function Home() {
         <Navbar />
         <main id="main-content" className="flex-1">
           <Hero />
-          <FreelanceConversionSection />
           <ServicesSection />
-          <TechStackSection />
           <ProjectsSection />
+          <TechStackSection />
+          <CredentialsSection />
           <AboutSection />
-          <ProcessSection />
-          <WhyWorkWithMeSection />
+          <HireSection />
           <ContactSection />
         </main>
         <Footer />

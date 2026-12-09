@@ -23,15 +23,15 @@ export async function generateMetadata({
 
   if (!service) {
     return {
-      title: `Service Not Found | ${SITE_CONFIG.brand}`,
+      title: `Service Not Found | ${SITE_CONFIG.name}`,
     };
   }
 
   return {
-    title: `${service.title} | ${SITE_CONFIG.brand}`,
+    title: service.title,
     description: service.description,
     openGraph: {
-      title: `${service.title} — ${SITE_CONFIG.brand}`,
+      title: `${service.title} — ${SITE_CONFIG.name}`,
       description: service.description,
     },
   };
@@ -54,8 +54,8 @@ async function ServiceDetailContent({
 
 function ServiceDetailFallback() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="h-64 animate-pulse rounded-3xl border border-slate-400/12 bg-[#121A30]/50" />
+    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="h-64 animate-pulse rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]" />
     </div>
   );
 }

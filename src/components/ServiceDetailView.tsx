@@ -5,135 +5,116 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
-  Briefcase,
   Check,
-  Code2,
-  FileText,
-  FolderKanban,
-  Palette,
-  Sparkles,
+  Cpu,
+  FolderGit2,
+  Globe,
+  Terminal,
   type LucideIcon,
 } from "lucide-react";
 import {
-  CREATIVE_GALLERY_ITEMS,
-  getFiverrOrderUrl,
+  getProjectBySlug,
   SERVICES,
-  TECHNICAL_PROJECTS,
   type FreelanceService,
 } from "@/data/portfolio";
+import { discussProjectForService } from "@/lib/hireNavigation";
 import { ProjectPreview } from "./ProjectPreview";
-import { SampleSlotCard } from "./SampleSlotCard";
 
 const ICON_MAP: Record<FreelanceService["iconName"], LucideIcon> = {
-  Code2,
+  Globe,
+  Terminal,
+  Cpu,
   BarChart3,
-  FileText,
-  Palette,
 };
 
 export function ServiceDetailView({ service }: { service: FreelanceService }) {
   const Icon = ICON_MAP[service.iconName];
-  const fiverrUrl = service.fiverrGigUrl ?? getFiverrOrderUrl(service.slug);
-
-  const relatedTechnical = TECHNICAL_PROJECTS.filter(
-    (project) => project.filterId === service.filterId
-  );
-  const relatedCreative = CREATIVE_GALLERY_ITEMS.filter(
-    (item) => item.filterId === service.filterId
-  );
+  const relatedProject = getProjectBySlug(service.relatedProjectSlug);
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/#services"
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-400/18 bg-[#121A30]/80 px-4 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-sky-400/50 hover:text-sky-300"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-sm font-medium text-[var(--text-main)] transition-colors hover:border-[var(--border-strong)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to All Services
+          Back to Services
         </Link>
 
-        <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#94A3B8]">
-          Service {service.number} &bull; {service.tagline}
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+          Service {service.number} &middot; {service.tagline}
         </span>
       </div>
 
-      {/* Hero Header Card */}
+      {/* Service Header */}
       <motion.section
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="gradient-border-card relative mt-8 overflow-hidden rounded-3xl p-7 shadow-[0_24px_70px_rgba(4,7,18,0.7)] sm:p-11"
+        transition={{ duration: 0.35 }}
+        className="editorial-card mt-8 rounded-xl p-6 sm:p-10"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#3B82F6]/18 blur-[100px]"
-        />
-
-        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/35 bg-gradient-to-br from-[#8B5CF6]/25 to-[#3B82F6]/20 text-sky-300">
-                <Icon className="h-6 w-6" aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--accent)]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="rounded-full border border-blue-400/30 bg-[#080B16]/80 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-sky-300">
+              <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                 {service.tagline}
               </span>
             </div>
 
-            <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl">
               {service.title}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
               {service.detailedSummary}
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[240px] lg:flex-col">
-            <a
-              href={fiverrUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(139,92,246,0.35)] transition-transform hover:-translate-y-0.5"
+          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[220px] lg:flex-col">
+            <Link
+              href={`/?service=${service.id}#hire`}
+              onClick={(e) => {
+                if (window.location.pathname === "/") {
+                  e.preventDefault();
+                  discussProjectForService(service.title, service.id);
+                }
+              }}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
-              <Briefcase className="h-4 w-4" aria-hidden="true" />
-              Order on Fiverr
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              Discuss a Project
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
 
             <Link
-              href={`/?filter=${service.filterId}#projects`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-400/22 bg-[#080B16]/80 px-6 py-3.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-sky-400/55"
+              href="/#projects"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-5 py-3 text-sm font-medium text-[var(--text-main)] transition-colors hover:bg-[var(--bg-card)]"
             >
-              <FolderKanban className="h-4 w-4 text-sky-300" aria-hidden="true" />
-              View Sample Gallery
+              View All Projects
             </Link>
           </div>
         </div>
       </motion.section>
 
-      {/* Deliverables & Tools */}
+      {/* Deliverables, Tools & Ideal For */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="gradient-border-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
-          <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+        <div className="editorial-card rounded-xl p-6 sm:p-8 lg:col-span-7">
+          <h2 className="font-display text-xl font-bold text-[var(--text-main)]">
             What&apos;s Included
           </h2>
-          <p className="mt-2 text-sm text-[#94A3B8]">
-            Core deliverables structured around your requirements.
-          </p>
-
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {service.deliverables.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 rounded-xl border border-slate-400/12 bg-[#080B16]/75 p-3.5 text-sm text-slate-200"
+                className="flex items-start gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3 text-sm text-[var(--text-secondary)]"
               >
                 <Check
-                  className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -143,15 +124,15 @@ export function ServiceDetailView({ service }: { service: FreelanceService }) {
         </div>
 
         <div className="space-y-6 lg:col-span-5">
-          <div className="gradient-border-card rounded-2xl p-6 sm:p-7">
-            <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+          <div className="editorial-card rounded-xl p-6">
+            <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
               Technologies &amp; Tools
             </h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {service.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-xl border border-slate-400/18 bg-[#080B16]/80 px-3.5 py-2 font-mono text-xs text-slate-200"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
                 >
                   {tool}
                 </span>
@@ -159,19 +140,18 @@ export function ServiceDetailView({ service }: { service: FreelanceService }) {
             </div>
           </div>
 
-          <div className="gradient-border-card rounded-2xl p-6 sm:p-7">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#F8FAFC]">
-              <Sparkles className="h-4 w-4 text-violet-400" aria-hidden="true" />
+          <div className="editorial-card rounded-xl p-6">
+            <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
               Ideal For
             </h2>
             <ul className="mt-4 space-y-2.5">
-              {service.idealFor.map((useCase) => (
+              {service.idealFor.map((item) => (
                 <li
-                  key={useCase}
-                  className="flex items-start gap-2.5 text-sm text-[#94A3B8]"
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm text-[var(--text-muted)]"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6]" />
-                  <span>{useCase}</span>
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
@@ -179,96 +159,79 @@ export function ServiceDetailView({ service }: { service: FreelanceService }) {
         </div>
       </div>
 
-      {/* Related Work */}
-      <section className="mt-12">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-sky-300">
-              Relevant Work
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-bold text-[#F8FAFC]">
-              Projects &amp; Sample Gallery
-            </h2>
-          </div>
+      {/* Related Case Study */}
+      {relatedProject ? (
+        <section className="mt-12">
+          <h2 className="font-display text-xl font-bold text-[var(--text-main)]">
+            Relevant Case Study
+          </h2>
+          <article className="editorial-card mt-4 grid grid-cols-1 overflow-hidden rounded-xl md:grid-cols-12">
+            <div className="md:col-span-5">
+              <ProjectPreview
+                type={relatedProject.visualType}
+                title={relatedProject.title}
+                className="h-full min-h-[200px]"
+              />
+            </div>
+            <div className="flex flex-col justify-between p-6 md:col-span-7">
+              <div>
+                <span className="font-mono text-xs text-[var(--accent)]">
+                  {relatedProject.category}
+                </span>
+                <h3 className="mt-1.5 font-display text-xl font-bold text-[var(--text-main)]">
+                  {relatedProject.title}
+                </h3>
+                <p className="mt-2 text-sm text-[var(--text-muted)]">
+                  {relatedProject.shortDescription}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/projects/${relatedProject.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white"
+                >
+                  Read Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                {relatedProject.githubUrl ? (
+                  <a
+                    href={relatedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2 text-xs font-medium text-[var(--text-main)]"
+                  >
+                    <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Source Code
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </article>
+        </section>
+      ) : null}
 
-          <Link
-            href={`/?filter=${service.filterId}#projects`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-300 hover:text-sky-200"
-          >
-            Open Filtered Portfolio
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {relatedTechnical.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {relatedTechnical.map((project) => (
-              <article
-                key={project.id}
-                className="group gradient-border-card overflow-hidden rounded-2xl"
-              >
-                <ProjectPreview
-                  type={project.visualType}
-                  title={project.title}
-                  screenshotUrl={project.screenshotUrl}
-                />
-                <div className="p-6">
-                  <span className="font-mono text-xs uppercase tracking-wider text-sky-300">
-                    {project.category}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-[#F8FAFC]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#94A3B8]">
-                    {project.description}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-slate-400/15 bg-[#080B16]/80 px-2.5 py-1 font-mono text-xs text-slate-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : null}
-
-        {relatedCreative.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {relatedCreative.map((item) => (
-              <SampleSlotCard key={item.id} item={item} headingLevel="h3" />
-            ))}
-          </div>
-        ) : null}
-      </section>
-
-      {/* Other 3 Confirmed Services */}
-      <section className="mt-14 border-t border-slate-400/12 pt-10">
-        <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
-          Explore My Other Services
+      {/* Other Services */}
+      <section className="mt-12 border-t border-[var(--border-subtle)] pt-10">
+        <h2 className="font-display text-lg font-bold text-[var(--text-main)]">
+          Other Services
         </h2>
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {otherServices.map((other) => (
             <Link
               key={other.slug}
               href={`/services/${other.slug}`}
-              className="group flex items-center justify-between rounded-2xl border border-slate-400/15 bg-[#121A30]/75 p-4 transition-all hover:-translate-y-0.5 hover:border-blue-400/45"
+              className="editorial-card group flex items-center justify-between rounded-xl p-4"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
-                  Service {other.number}
+                <p className="font-mono text-[11px] text-[var(--accent)]">
+                  {other.number}
                 </p>
-                <p className="mt-1 font-display text-sm font-semibold text-[#F8FAFC] group-hover:text-sky-200">
+                <p className="mt-1 font-display text-sm font-semibold text-[var(--text-main)] group-hover:text-[var(--accent)]">
                   {other.title}
                 </p>
               </div>
               <ArrowRight
-                className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-sky-300"
+                className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>

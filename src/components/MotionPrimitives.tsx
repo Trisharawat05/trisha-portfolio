@@ -17,7 +17,7 @@ interface RevealProps extends HTMLMotionProps<"div"> {
 export function Reveal({
   children,
   delay = 0,
-  yOffset = 14,
+  yOffset = 12,
   className = "",
   ...rest
 }: RevealProps) {
@@ -27,7 +27,7 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.36,
+        duration: 0.38,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -53,19 +53,20 @@ export function SectionHeading({
   align = "left",
 }: SectionHeadingProps) {
   const alignClass =
-    align === "center" ? "mx-auto text-center items-center" : "text-left items-start";
+    align === "center"
+      ? "mx-auto text-center items-center"
+      : "text-left items-start";
 
   return (
-    <Reveal className={`flex flex-col max-w-2xl ${alignClass}`}>
-      <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-[#121A30]/80 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.12)]">
-        <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]" />
+    <Reveal className={`flex max-w-2xl flex-col ${alignClass}`}>
+      <span className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
         {eyebrow}
       </span>
-      <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+      <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl lg:leading-[1.15]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+        <p className="mt-3.5 text-base leading-relaxed text-[var(--text-muted)] sm:text-[17px]">
           {description}
         </p>
       ) : null}
@@ -79,17 +80,14 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Architectural grid */}
-      <div className="studio-grid absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+      {/* Subtle architectural hairline grid */}
+      <div className="editorial-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_75%)]" />
 
-      {/* Top-left violet nebula */}
-      <div className="absolute -left-40 -top-40 h-[540px] w-[540px] rounded-full bg-[#8B5CF6]/16 blur-[140px]" />
-
-      {/* Top-right cyan glow */}
-      <div className="absolute -right-32 top-24 h-[460px] w-[460px] rounded-full bg-[#22D3EE]/12 blur-[140px]" />
-
-      {/* Lower ambient depth */}
-      <div className="absolute bottom-[-180px] left-1/3 h-[520px] w-[520px] rounded-full bg-[#8B5CF6]/10 blur-[160px]" />
+      {/* Restrained top subtle blue radial wash */}
+      <div
+        className="absolute left-1/2 top-[-220px] h-[480px] w-[820px] -translate-x-1/2 rounded-full opacity-20 blur-[140px] dark:opacity-15"
+        style={{ background: "radial-gradient(circle, #3B82F6 0%, transparent 70%)" }}
+      />
     </div>
   );
 }

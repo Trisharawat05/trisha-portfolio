@@ -26,37 +26,43 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#080B16",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
+  ],
 };
 
 export const metadata: Metadata = {
-  title:
-    "TRISHA.DEV | Web Development, Python Data Analysis, Resumes & Canva Design",
+  metadataBase: new URL(SITE_CONFIG.portfolioUrl),
+  title: {
+    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.designation}`,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
   description:
-    "TRISHA.DEV — Freelance studio offering four specialized services: Full Stack Web Development, Python Data Analysis, Resume & CV Writing, and Social Media & Canva Design.",
+    "Trisha Rawat — Full-Stack Developer, Python Developer, and AI & Data Solutions freelancer. Building responsive websites, Python automation, data analysis, and AI-powered applications for startups and businesses worldwide.",
   keywords: [
+    "Trisha Rawat",
     "TRISHA.DEV",
-    "Full Stack Web Development",
-    "Python Data Analysis",
-    "Resume and CV Writing",
-    "Social Media and Canva Design",
-    "Fiverr Freelancer",
+    "Full-Stack Developer",
+    "Python Developer",
+    "AI & Data Solutions",
+    "Next.js Freelance Developer",
+    "Data Analysis Python",
+    "Computer Vision Developer",
   ],
-  authors: [{ name: "Trisha Rawat" }],
+  authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.portfolioUrl }],
   openGraph: {
     type: "website",
-    title: "TRISHA.DEV | Four Specialized Freelance Services",
-    description:
-      "Full Stack Web Development, Python Data Analysis, Resume & CV Writing, and Social Media & Canva Design under one cohesive brand.",
-    siteName: "TRISHA.DEV",
+    url: SITE_CONFIG.portfolioUrl,
+    title: `${SITE_CONFIG.name} | Turning Ideas Into Digital Products That Work`,
+    description: SITE_CONFIG.tagline,
+    siteName: SITE_CONFIG.brand,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TRISHA.DEV | Technology & Creative Freelancer",
-    description:
-      "Full Stack Web Development, Python Data Analysis, Resume & CV Writing, and Social Media & Canva Design.",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.designation}`,
+    description: SITE_CONFIG.tagline,
   },
   robots: {
     index: true,
@@ -66,28 +72,51 @@ export const metadata: Metadata = {
 
 const JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE_CONFIG.brand,
+  "@type": "Person",
+  name: SITE_CONFIG.name,
+  alternateName: SITE_CONFIG.brand,
+  jobTitle: SITE_CONFIG.designation,
   description: SITE_CONFIG.tagline,
+  url: SITE_CONFIG.portfolioUrl,
   email: SITE_CONFIG.links.emailDisplay,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "IN",
+  },
   sameAs: [
-    SITE_CONFIG.links.fiverr,
-    SITE_CONFIG.links.linkedin,
     SITE_CONFIG.links.github,
+    SITE_CONFIG.links.linkedin,
+    SITE_CONFIG.links.fiverr,
   ],
-  serviceType: SERVICES.map((s) => s.title),
+  knowsAbout: SERVICES.map((service) => service.title),
 };
+
+/** Applies saved or preferred color theme synchronously before hydration to avoid flash. */
+const THEME_INIT_SCRIPT = `
+(() => {
+  try {
+    const stored = localStorage.getItem('trisha-theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const isDark = stored ? stored === 'dark' : !prefersLight;
+    document.documentElement.classList.toggle('dark', isDark);
+  } catch {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#080B16] text-[#F8FAFC] selection:bg-violet-500/30">
+      <body className="min-h-full flex flex-col bg-[var(--bg-primary)] text-[var(--text-main)]">
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:border focus:border-sky-400 focus:bg-[#101528] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#F8FAFC] focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-[var(--accent)] focus:bg-[var(--bg-card)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--text-main)] focus:shadow-lg"
         >
           Skip to main content
         </a>

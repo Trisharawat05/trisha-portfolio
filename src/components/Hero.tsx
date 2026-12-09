@@ -1,124 +1,89 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Briefcase } from "lucide-react";
-import { SERVICES, SITE_CONFIG } from "@/data/portfolio";
-import { HeroWorkspace } from "./HeroWorkspace";
+import { ArrowDownRight, ArrowRight, MapPin } from "lucide-react";
+import { SITE_CONFIG } from "@/data/portfolio";
+import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
   return (
     <section
-      id="home"
-      className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24"
+      id="top"
+      className="relative border-b border-[var(--border-subtle)] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left Column */}
-        <div className="lg:col-span-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Left Editorial Pitch */}
+        <div className="lg:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap items-center gap-2.5"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-3"
           >
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-blue-400/35 bg-[#121A30]/85 px-4 py-1.5 shadow-[0_0_25px_rgba(59,130,246,0.16)] backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
-              </span>
-              <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sky-300">
-                {SITE_CONFIG.availabilityBadge}
-              </span>
+            <span className="inline-flex items-center gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              {SITE_CONFIG.availability}
             </span>
 
-            <span className="rounded-full border border-violet-500/30 bg-[#121A30]/75 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-violet-300">
-              {SITE_CONFIG.positioning}
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)]">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              {SITE_CONFIG.location}
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+            transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7"
           >
-            Technology,{" "}
-            <span className="animate-gradient-text">Creativity &amp; Ideas</span>{" "}
-            — Delivered.
-          </motion.h1>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)] sm:text-sm">
+              {SITE_CONFIG.name} &mdash; {SITE_CONFIG.designation}
+            </p>
+
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[var(--text-main)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              Turning Ideas Into Digital Products{" "}
+              <span className="text-[var(--accent)]">That Work.</span>
+            </h1>
+          </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
+            transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
           >
-            A versatile freelance studio under one brand—offering Full Stack Web
-            Development, Python Data Analysis, Resume &amp; CV Writing, and
-            Social Media &amp; Canva Design.
+            I build responsive websites, intelligent Python applications, and
+            AI-powered solutions for businesses and ambitious founders.
           </motion.p>
 
-          {/* 4 Confirmed Services Quick Links */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 flex flex-wrap items-center gap-y-2 font-mono text-xs sm:text-sm text-[#94A3B8]"
-            aria-label="Core freelance services"
-          >
-            {SERVICES.map((service, index) => (
-              <span key={service.id} className="inline-flex items-center">
-                <a
-                  href={`#${service.anchorId}`}
-                  className="text-slate-200 transition-colors hover:text-sky-300"
-                >
-                  {service.shortTitle}
-                </a>
-                {index < SERVICES.length - 1 ? (
-                  <span className="mx-3 text-violet-500/70" aria-hidden="true">
-                    |
-                  </span>
-                ) : null}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            transition={{ duration: 0.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <a
-              href="#services"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_32px_rgba(139,92,246,0.36)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_40px_rgba(59,130,246,0.5)]"
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
             >
-              Explore Services
-              <ArrowDownRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
+              View My Work
+              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
             <a
-              href={SITE_CONFIG.links.fiverr}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl border border-slate-400/22 bg-[#121A30]/80 px-6 py-3.5 text-sm font-semibold text-[#F8FAFC] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-400/60 hover:bg-[#121A30] hover:shadow-[0_0_28px_rgba(59,130,246,0.22)]"
+              href="#hire"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--text-main)] transition-colors hover:bg-[var(--bg-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
-              <Briefcase className="h-4 w-4 text-sky-300" aria-hidden="true" />
-              Order on Fiverr
-              <ArrowUpRight
-                className="h-4 w-4 text-sky-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
+              Let&apos;s Work Together
+              <ArrowRight className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
             </a>
           </motion.div>
         </div>
 
-        {/* Right Column: Studio Workspace */}
-        <div className="lg:col-span-6">
-          <HeroWorkspace />
+        {/* Right Subtle Interactive Engineering Visual */}
+        <div className="lg:col-span-5">
+          <HeroVisual />
         </div>
       </div>
     </section>
