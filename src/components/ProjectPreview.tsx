@@ -1,26 +1,56 @@
 "use client";
 
+import Image from "next/image";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectPreviewProps {
   type: ProjectItem["visualType"];
   title: string;
+  previewImage?: string;
+  previewImageAlt?: string;
+  previewImageLabel?: string;
   className?: string;
 }
 
 /**
- * Clean editorial schematic preview tailored to each verified project.
+ * Renders verified repository assets when available, or polished CSS-styled technical illustrations.
  */
 export function ProjectPreview({
   type,
   title,
-  className = "h-52 sm:h-56",
+  previewImage,
+  previewImageAlt,
+  previewImageLabel,
+  className = "h-56 sm:h-60",
 }: ProjectPreviewProps) {
+  if (previewImage) {
+    return (
+      <div
+        className={`relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-white p-3 sm:p-4 ${className}`}
+      >
+        <div className="relative h-full w-full">
+          <Image
+            src={previewImage}
+            alt={previewImageAlt ?? `${title} verified project visual`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-contain"
+          />
+        </div>
+        {previewImageLabel ? (
+          <span className="absolute right-3 top-3 rounded-md border border-zinc-200 bg-zinc-50/95 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-700 shadow-xs">
+            {previewImageLabel}
+          </span>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div
       role="img"
-      aria-label={`System overview graphic for ${title}`}
-      className={`relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0C0E14] ${className}`}
+      aria-label={`Technical illustration for ${title}`}
+      className={`relative w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[#0B0D14] ${className}`}
     >
       <div
         aria-hidden="true"
@@ -32,106 +62,103 @@ export function ProjectPreview({
         }}
       />
 
-      {type === "traffic" && <TrafficSchematic />}
-      {type === "vessel" && <VesselSchematic />}
-      {type === "sightmate" && <SightMateSchematic />}
-      {type === "herbal" && <HerbalGardenSchematic />}
+      {type === "sightmate" ? <SightMateIllustration /> : null}
+      {type === "herbal" ? <HerbalGardenIllustration /> : null}
+      {type === "traffic" ? <SightMateIllustration /> : null}
+      {type === "vessel" ? <SightMateIllustration /> : null}
     </div>
   );
 }
 
-function TrafficSchematic() {
+function SightMateIllustration() {
   return (
-    <svg viewBox="0 0 420 200" className="h-full w-full" aria-hidden="true">
-      <rect x="155" y="0" width="110" height="200" fill="#141722" />
-      <rect x="0" y="58" width="420" height="84" fill="#141722" />
-      <line x1="210" y1="0" x2="210" y2="200" stroke="#71717A" strokeOpacity="0.3" strokeDasharray="6 6" />
-      <line x1="0" y1="100" x2="420" y2="100" stroke="#71717A" strokeOpacity="0.3" strokeDasharray="6 6" />
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center p-5"
+    >
+      <div className="grid w-full max-w-md grid-cols-12 items-center gap-4 rounded-xl border border-white/10 bg-[#121520]/95 p-4 shadow-lg">
+        {/* Camera Detection Reticle */}
+        <div className="col-span-7 relative rounded-lg border border-blue-500/35 bg-[#090B10] p-3">
+          <div className="flex items-center justify-between font-mono text-[10px] text-blue-400">
+            <span>YOLO + OpenCV</span>
+            <span>OCR READY</span>
+          </div>
+          <div className="mt-3 flex h-20 items-center justify-center rounded border border-dashed border-blue-400/40 bg-blue-500/5">
+            <div className="rounded border border-blue-400/70 bg-blue-500/15 px-2.5 py-1 font-mono text-[10px] text-blue-200">
+              object_detected
+            </div>
+          </div>
+        </div>
 
-      <rect x="74" y="70" width="50" height="22" rx="4" fill="#3B82F6" fillOpacity="0.16" stroke="#3B82F6" strokeWidth="1.5" />
-      <text x="76" y="64" fill="#93C5FD" fontSize="8" fontFamily="monospace">
-        yolov8 :: vehicle
-      </text>
-
-      <rect x="280" y="108" width="60" height="24" rx="4" fill="#A1A1AA" fillOpacity="0.12" stroke="#D4D4D8" strokeWidth="1.2" />
-      <text x="282" y="102" fill="#D4D4D8" fontSize="8" fontFamily="monospace">
-        deepsort_id:04
-      </text>
-
-      <rect x="168" y="22" width="28" height="30" rx="4" fill="#3B82F6" fillOpacity="0.14" stroke="#60A5FA" strokeWidth="1.2" />
-
-      <g transform="translate(230, 68)">
-        <rect width="26" height="64" rx="6" fill="#09090B" stroke="#52525B" />
-        <circle cx="13" cy="16" r="4.5" fill="#3F3F46" />
-        <circle cx="13" cy="32" r="4.5" fill="#3F3F46" />
-        <circle cx="13" cy="48" r="4.5" fill="#3B82F6" />
-      </g>
-    </svg>
+        {/* Voice & TTS Feedback */}
+        <div className="col-span-5 flex flex-col justify-between gap-2.5">
+          <div className="rounded-lg border border-white/10 bg-[#090B10] p-2.5">
+            <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+              Voice Input
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-zinc-100">
+              &ldquo;identify / read&rdquo;
+            </p>
+          </div>
+          <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-2.5">
+            <p className="font-mono text-[9px] uppercase tracking-wider text-blue-300">
+              Audio Output
+            </p>
+            <div className="mt-1.5 flex items-end gap-1 h-5">
+              <span className="w-1.5 h-2 rounded-full bg-blue-400/60" />
+              <span className="w-1.5 h-4 rounded-full bg-blue-400" />
+              <span className="w-1.5 h-5 rounded-full bg-blue-300" />
+              <span className="w-1.5 h-3 rounded-full bg-blue-400" />
+              <span className="w-1.5 h-2 rounded-full bg-blue-400/60" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function VesselSchematic() {
+function HerbalGardenIllustration() {
   return (
-    <svg viewBox="0 0 420 200" className="h-full w-full" aria-hidden="true">
-      <circle cx="210" cy="105" r="36" fill="none" stroke="#52525B" strokeOpacity="0.35" />
-      <circle cx="210" cy="105" r="72" fill="none" stroke="#52525B" strokeOpacity="0.28" />
-      <circle cx="210" cy="105" r="108" fill="none" stroke="#52525B" strokeOpacity="0.2" />
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center p-5"
+    >
+      <div className="grid w-full max-w-md grid-cols-12 items-center gap-4 rounded-xl border border-white/10 bg-[#121520]/95 p-4 shadow-lg">
+        {/* 3D Specimen Viewport */}
+        <div className="col-span-7 relative flex h-32 items-center justify-center rounded-lg border border-emerald-500/25 bg-[#090B10]">
+          <span className="absolute left-2.5 top-2 font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+            Three.js 3D Scene
+          </span>
+          <svg viewBox="0 0 160 100" className="h-24 w-36">
+            <ellipse cx="80" cy="74" rx="54" ry="14" fill="none" stroke="#3B82F6" strokeOpacity="0.4" />
+            <ellipse cx="80" cy="74" rx="34" ry="8" fill="none" stroke="#34D399" strokeOpacity="0.45" />
+            <path d="M 80 74 L 80 28" stroke="#6EE7B7" strokeWidth="1.8" />
+            <path d="M 80 50 C 62 46, 56 32, 66 26 C 75 26, 79 38, 80 50 Z" fill="#34D399" fillOpacity="0.25" stroke="#34D399" strokeWidth="1.2" />
+            <path d="M 80 56 C 98 52, 104 38, 94 32 C 85 32, 81 44, 80 56 Z" fill="#3B82F6" fillOpacity="0.25" stroke="#60A5FA" strokeWidth="1.2" />
+          </svg>
+        </div>
 
-      <path d="M 35 145 Q 130 130 210 105 T 385 65" fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeOpacity="0.7" />
-      <path d="M 155 118 C 195 110, 220 55, 275 44 C 310 38, 330 78, 360 112" fill="none" stroke="#3B82F6" strokeWidth="2" strokeDasharray="5 4" />
-
-      <circle cx="155" cy="118" r="3.5" fill="#D4D4D8" />
-      <circle cx="210" cy="105" r="3.5" fill="#D4D4D8" />
-      <circle cx="275" cy="44" r="5.5" fill="#3B82F6" fillOpacity="0.3" stroke="#3B82F6" strokeWidth="1.8" />
-      <text x="287" y="42" fill="#93C5FD" fontSize="8" fontFamily="monospace">
-        AIS_DEVIATION
-      </text>
-    </svg>
-  );
-}
-
-function SightMateSchematic() {
-  return (
-    <svg viewBox="0 0 420 200" className="h-full w-full" aria-hidden="true">
-      <path d="M 65 48 L 65 34 L 82 34" fill="none" stroke="#3B82F6" strokeWidth="1.8" />
-      <path d="M 245 34 L 262 34 L 262 48" fill="none" stroke="#3B82F6" strokeWidth="1.8" />
-      <path d="M 65 148 L 65 162 L 82 162" fill="none" stroke="#3B82F6" strokeWidth="1.8" />
-      <path d="M 245 162 L 262 162 L 262 148" fill="none" stroke="#3B82F6" strokeWidth="1.8" />
-
-      <rect x="108" y="64" width="112" height="72" rx="6" fill="#3B82F6" fillOpacity="0.12" stroke="#3B82F6" strokeWidth="1.4" />
-      <circle cx="164" cy="100" r="14" fill="none" stroke="#93C5FD" strokeWidth="1.1" strokeDasharray="3 3" />
-      <text x="112" y="57" fill="#93C5FD" fontSize="8" fontFamily="monospace">
-        YOLO :: object + ocr
-      </text>
-
-      <g transform="translate(292, 74)">
-        <rect x="0" y="20" width="4.5" height="16" rx="2" fill="#71717A" />
-        <rect x="10" y="10" width="4.5" height="36" rx="2" fill="#3B82F6" />
-        <rect x="20" y="4" width="4.5" height="48" rx="2" fill="#60A5FA" />
-        <rect x="30" y="14" width="4.5" height="28" rx="2" fill="#3B82F6" />
-        <rect x="40" y="22" width="4.5" height="12" rx="2" fill="#71717A" />
-        <text x="-4" y="68" fill="#A1A1AA" fontSize="8" fontFamily="monospace">
-          SPEECH_TTS
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-function HerbalGardenSchematic() {
-  return (
-    <svg viewBox="0 0 420 200" className="h-full w-full" aria-hidden="true">
-      <ellipse cx="210" cy="112" rx="115" ry="34" fill="none" stroke="#3B82F6" strokeOpacity="0.45" strokeWidth="1.2" />
-      <ellipse cx="210" cy="112" rx="80" ry="22" fill="none" stroke="#A1A1AA" strokeOpacity="0.35" strokeWidth="1.1" />
-      <ellipse cx="210" cy="100" rx="52" ry="52" fill="none" stroke="#52525B" strokeOpacity="0.3" strokeDasharray="4 4" />
-
-      <path d="M 210 132 L 210 56" stroke="#93C5FD" strokeWidth="1.8" />
-      <path d="M 210 92 C 185 88, 174 68, 186 58 C 200 58, 208 74, 210 92 Z" fill="#3B82F6" fillOpacity="0.22" stroke="#60A5FA" strokeWidth="1.3" />
-      <path d="M 210 100 C 236 96, 248 76, 236 64 C 222 64, 212 82, 210 100 Z" fill="#A1A1AA" fillOpacity="0.18" stroke="#D4D4D8" strokeWidth="1.3" />
-
-      <text x="58" y="158" fill="#A1A1AA" fontSize="8" fontFamily="monospace">
-        THREE.JS // 3D SPECIMEN VIEW
-      </text>
-    </svg>
+        {/* Educational Info Card */}
+        <div className="col-span-5 space-y-2">
+          <div className="rounded-lg border border-white/10 bg-[#090B10] p-2.5">
+            <p className="font-mono text-[9px] uppercase tracking-wider text-zinc-400">
+              Specimen View
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-zinc-100">
+              Orbit &amp; Inspect
+            </p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-[#090B10] p-2.5">
+            <p className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+              Botanical Notes
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-zinc-300">
+              Interactive Guide
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

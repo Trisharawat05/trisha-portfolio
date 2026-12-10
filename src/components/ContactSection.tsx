@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Briefcase, FolderGit2, Globe, Mail } from "lucide-react";
+import { ArrowUpRight, FolderGit2, Globe, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { Reveal } from "./MotionPrimitives";
 
@@ -12,18 +12,18 @@ export function ContactSection() {
           <div className="editorial-card rounded-xl p-7 sm:p-10 lg:p-12">
             <div className="max-w-2xl">
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
-                Contact
+                Direct Contact
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-main)] sm:text-4xl">
                 Let&apos;s turn your next idea into something real.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                Reach out directly via email or connect across GitHub, LinkedIn,
-                and Fiverr for project inquiries and collaborations.
+                Prefer to reach out directly? Email me or inspect my code and
+                professional profile using any of the direct channels below.
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               <ContactLink
                 label="Email"
                 value={SITE_CONFIG.links.emailDisplay}
@@ -64,14 +64,6 @@ export function ContactSection() {
                 href={SITE_CONFIG.portfolioUrl}
                 icon={<Globe className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />}
               />
-              <div className="sm:col-span-2 lg:col-span-2">
-                <ContactLink
-                  label="Fiverr Profile"
-                  value="fiverr.com/trisharawat118"
-                  href={SITE_CONFIG.links.fiverr}
-                  icon={<Briefcase className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />}
-                />
-              </div>
             </div>
           </div>
         </Reveal>
@@ -108,7 +100,7 @@ function ContactLink({
           <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
             {label}
           </p>
-          <p className="break-all text-xs font-medium text-[var(--text-main)] sm:text-sm">
+          <p className="break-all text-xs font-medium text-[var(--text-main)] xl:text-sm">
             {value}
           </p>
         </div>

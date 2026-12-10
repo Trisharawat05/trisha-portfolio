@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink, FolderGit2 } from "lucide-react";
@@ -36,7 +35,10 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
         <ProjectPreview
           type={project.visualType}
           title={project.title}
-          className="h-56 sm:h-64"
+          previewImage={project.previewImage}
+          previewImageAlt={project.previewImageAlt}
+          previewImageLabel={project.previewImageLabel}
+          className="h-64 sm:h-80"
         />
 
         <div className="p-6 sm:p-10">
@@ -98,31 +100,40 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
         </div>
       </motion.section>
 
-      {/* Problem & Solution */}
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="editorial-card rounded-xl p-6 sm:p-8">
+      {/* Problem, Personal Contribution & Technical Solution */}
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="editorial-card rounded-xl p-6">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
             The Problem
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.problem}
           </p>
         </div>
 
-        <div className="editorial-card rounded-xl p-6 sm:p-8">
+        <div className="editorial-card rounded-xl p-6">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-            The Solution
+            What I Built
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.personalContribution}
+          </p>
+        </div>
+
+        <div className="editorial-card rounded-xl p-6">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            Technical Solution
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.solution}
           </p>
         </div>
       </div>
 
-      {/* Key Features / Highlights */}
+      {/* Actual Capabilities */}
       <section className="editorial-card mt-8 rounded-xl p-6 sm:p-8">
         <h2 className="font-display text-xl font-bold text-[var(--text-main)]">
-          Key Features &amp; Capabilities
+          Implemented Capabilities
         </h2>
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {project.highlights.map((feature) => (
@@ -139,27 +150,6 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
           ))}
         </ul>
       </section>
-
-      {/* Verified Architecture Asset when available */}
-      {project.architectureImage ? (
-        <section className="editorial-card mt-8 overflow-hidden rounded-xl p-6 sm:p-8">
-          <h2 className="font-display text-xl font-bold text-[var(--text-main)]">
-            System Architecture Diagram
-          </h2>
-          <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-            Architecture asset directly from the verified project repository.
-          </p>
-          <div className="mt-5 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white p-3">
-            <Image
-              src={project.architectureImage}
-              alt={project.architectureImageAlt ?? `${project.title} architecture diagram`}
-              width={1200}
-              height={600}
-              className="h-auto w-full object-contain"
-            />
-          </div>
-        </section>
-      ) : null}
 
       {/* Other Projects */}
       <section className="mt-12 border-t border-[var(--border-subtle)] pt-10">

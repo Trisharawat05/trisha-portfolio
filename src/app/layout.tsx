@@ -34,35 +34,40 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.portfolioUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.designation}`,
+    default: `${SITE_CONFIG.name} — Freelance React, Next.js, Python & AI/ML Developer`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Trisha Rawat — Full-Stack Developer, Python Developer, and AI & Data Solutions freelancer. Building responsive websites, Python automation, data analysis, and AI-powered applications for startups and businesses worldwide.",
+    "Trisha Rawat — Freelance React & Next.js Developer, Python Developer, AI/ML Developer, and Data Analysis Developer for startups and businesses worldwide.",
   keywords: [
+    "Freelance React Developer",
+    "Next.js Developer",
+    "Python Developer",
+    "AI/ML Developer",
+    "Data Analysis Developer",
+    "Website Developer for Startups",
     "Trisha Rawat",
     "TRISHA.DEV",
-    "Full-Stack Developer",
-    "Python Developer",
-    "AI & Data Solutions",
-    "Next.js Freelance Developer",
-    "Data Analysis Python",
-    "Computer Vision Developer",
   ],
   authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.portfolioUrl }],
   openGraph: {
     type: "website",
     url: SITE_CONFIG.portfolioUrl,
     title: `${SITE_CONFIG.name} | Turning Ideas Into Digital Products That Work`,
-    description: SITE_CONFIG.tagline,
+    description:
+      "Freelance React, Next.js, Python, AI/ML, and Data Analysis developer helping startups and businesses build websites, automation, and intelligent tools.",
     siteName: SITE_CONFIG.brand,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.designation}`,
-    description: SITE_CONFIG.tagline,
+    description:
+      "Freelance React, Next.js, Python, AI/ML, and Data Analysis developer available for direct remote collaborations.",
   },
   robots: {
     index: true,
@@ -83,11 +88,7 @@ const JSON_LD = {
     "@type": "PostalAddress",
     addressCountry: "IN",
   },
-  sameAs: [
-    SITE_CONFIG.links.github,
-    SITE_CONFIG.links.linkedin,
-    SITE_CONFIG.links.fiverr,
-  ],
+  sameAs: [SITE_CONFIG.links.github, SITE_CONFIG.links.linkedin],
   knowsAbout: SERVICES.map((service) => service.title),
 };
 

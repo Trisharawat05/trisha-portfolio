@@ -82,7 +82,7 @@ export function ServiceCard({ service }: { service: FreelanceService }) {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
         <button
           type="button"
-          onClick={() => discussProjectForService(service.title, service.id)}
+          onClick={() => discussProjectForService(service.inquiryType, service.id)}
           className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)] sm:text-sm"
         >
           Discuss a Project

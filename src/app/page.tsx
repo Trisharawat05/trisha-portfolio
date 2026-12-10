@@ -9,9 +9,11 @@ import {
   MotionProvider,
 } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
+import { ProcessSection } from "@/components/ProcessSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { TechStackSection } from "@/components/TechStackSection";
+import { WhyWorkWithMeSection } from "@/components/WhyWorkWithMeSection";
 
 export default function Home() {
   return (
@@ -23,9 +25,11 @@ export default function Home() {
           <Hero />
           <ServicesSection />
           <ProjectsSection />
+          <ProcessSection />
           <TechStackSection />
           <CredentialsSection />
           <AboutSection />
+          <WhyWorkWithMeSection />
           <HireSection />
           <ContactSection />
         </main>

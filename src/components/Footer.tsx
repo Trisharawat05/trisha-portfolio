@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Briefcase, FolderGit2, Globe, Mail } from "lucide-react";
+import { FolderGit2, Globe, Mail } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/portfolio";
 
 export function Footer() {
@@ -39,7 +39,7 @@ export function Footer() {
           <div className="flex items-center gap-2">
             <a
               href={SITE_CONFIG.links.email}
-              aria-label="Email"
+              aria-label="Email Trisha Rawat"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
@@ -48,7 +48,7 @@ export function Footer() {
               href={SITE_CONFIG.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="GitHub Profile"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
             >
               <FolderGit2 className="h-4 w-4" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function Footer() {
               href={SITE_CONFIG.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn Profile"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
             >
               <svg
@@ -76,19 +76,10 @@ export function Footer() {
               </svg>
             </a>
             <a
-              href={SITE_CONFIG.links.fiverr}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Fiverr"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
-            >
-              <Briefcase className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
               href={SITE_CONFIG.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Portfolio URL"
+              aria-label="Live Portfolio URL"
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
             >
               <Globe className="h-4 w-4" aria-hidden="true" />

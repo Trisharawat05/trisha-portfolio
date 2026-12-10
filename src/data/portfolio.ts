@@ -4,6 +4,16 @@ export type ServiceId =
   | "ai-machine-learning"
   | "data-analysis";
 
+export type InquiryProjectType =
+  | "Website Development"
+  | "Landing Page Development"
+  | "Website Redesign"
+  | "Python Development"
+  | "AI/ML Development"
+  | "Data Analysis"
+  | "Automation"
+  | "Other";
+
 export interface FreelanceService {
   id: ServiceId;
   slug: string;
@@ -11,6 +21,7 @@ export interface FreelanceService {
   title: string;
   shortTitle: string;
   tagline: string;
+  inquiryType: InquiryProjectType;
   description: string;
   detailedSummary: string;
   deliverables: string[];
@@ -27,13 +38,15 @@ export interface ProjectItem {
   category: string;
   shortDescription: string;
   problem: string;
+  personalContribution: string;
   solution: string;
   technologies: string[];
   highlights: string[];
   visualType: "traffic" | "vessel" | "sightmate" | "herbal";
-  /** Verified local architecture diagram or screenshot when available. */
-  architectureImage?: string;
-  architectureImageAlt?: string;
+  /** Verified local screenshot or diagram from repository when available. */
+  previewImage?: string;
+  previewImageAlt?: string;
+  previewImageLabel?: string;
   /** Verified public GitHub repository URL. Leave undefined if no public repo exists. */
   githubUrl?: string;
   /** Verified live deployment URL. Leave undefined if unavailable. */
@@ -51,28 +64,38 @@ export interface CredentialItem {
   detail: string;
 }
 
+export interface ProcessStage {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface TrustItem {
+  title: string;
+  description: string;
+}
+
 export const SITE_CONFIG = {
   name: "Trisha Rawat",
   brand: "TRISHA.DEV",
   designation: "Full-Stack Developer | Python Developer | AI & Data Solutions",
   tagline:
     "I build modern digital experiences, intelligent applications, and data-driven solutions that help businesses solve real problems.",
-  location: "India · Available for remote international collaboration",
-  availability: "Available for freelance projects",
+  location: "India · Remote International Collaboration",
+  availability: "Available for freelance projects and remote collaborations.",
   portfolioUrl: "https://trisha-portfolio-nu.vercel.app/",
   links: {
     email: "mailto:rawat.trisha04@gmail.com",
     emailDisplay: "rawat.trisha04@gmail.com",
     github: "https://github.com/Trisharawat05",
     linkedin: "https://www.linkedin.com/in/trisha-rawat",
-    fiverr: "https://www.fiverr.com/trisharawat118?public_mode=true",
   },
 } as const;
 
 export const NAV_LINKS = [
   { label: "Services", href: "/#services" },
   { label: "Projects", href: "/#projects" },
-  { label: "Stack", href: "/#stack" },
+  { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
   { label: "Hire Me", href: "/#hire" },
 ] as const;
@@ -85,6 +108,7 @@ export const SERVICES: FreelanceService[] = [
     title: "Website Development",
     shortTitle: "Website Dev",
     tagline: "Frontend & Full-Stack Web",
+    inquiryType: "Website Development",
     description:
       "Fast, responsive business websites, landing pages, and React/Next.js web applications built with clean UI implementation.",
     detailedSummary:
@@ -101,7 +125,7 @@ export const SERVICES: FreelanceService[] = [
     idealFor: [
       "Startups and founders launching a crisp product site or web app",
       "Businesses modernizing an outdated website with responsive layouts",
-      "Teams needing faithful Figma-to-React/Next.js UI implementation",
+      "Teams needing faithful design-to-React/Next.js UI implementation",
     ],
     relatedProjectSlug: "virtual-herbal-garden",
     iconName: "Globe",
@@ -113,6 +137,7 @@ export const SERVICES: FreelanceService[] = [
     title: "Python Development",
     shortTitle: "Python Dev",
     tagline: "Automation & Backend APIs",
+    inquiryType: "Python Development",
     description:
       "Reliable Python scripts, workflow automation, data processing pipelines, REST API integrations, and backend utilities.",
     detailedSummary:
@@ -141,6 +166,7 @@ export const SERVICES: FreelanceService[] = [
     title: "AI & Machine Learning",
     shortTitle: "AI & ML",
     tagline: "Computer Vision & Prototypes",
+    inquiryType: "AI/ML Development",
     description:
       "Applied machine learning prototypes, YOLO/OpenCV computer vision pipelines, object detection tools, and intelligent automation.",
     detailedSummary:
@@ -169,6 +195,7 @@ export const SERVICES: FreelanceService[] = [
     title: "Data Analysis",
     shortTitle: "Data Analysis",
     tagline: "Analytics & Visual Insights",
+    inquiryType: "Data Analysis",
     description:
       "Structured data cleaning, exploratory data analysis, statistical investigation, and clear Matplotlib visualizations in Python.",
     detailedSummary:
@@ -205,9 +232,11 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       "Computer vision-based traffic monitoring and adaptive traffic signal control.",
     problem:
-      "Fixed-timer traffic signals struggle to respond to shifting lane congestion, queue buildup, and approaching emergency vehicles across intersections.",
+      "Fixed-timer traffic signals cannot adapt to real-time lane congestion, queue buildup, or incoming emergency vehicles across intersections.",
+    personalContribution:
+      "Designed and implemented the closed-loop YOLOv8 + DeepSORT perception pipeline, congestion and queue-growth analytics, emergency vehicle preemption logic, and containerized FastAPI service.",
     solution:
-      "Built a modular closed-loop pipeline combining YOLOv8 vehicle detection and DeepSORT multi-object tracking with congestion estimation, queue tracking, emergency vehicle preemption, and a FastAPI + Docker service architecture.",
+      "Built a modular DCQF-TSC adaptive signal architecture combining OpenCV video ingestion, vehicle tracking, queue estimation, and Dockerized FastAPI endpoints.",
     technologies: ["Python", "YOLOv8", "DeepSORT", "OpenCV", "FastAPI", "Docker"],
     highlights: [
       "Vehicle detection",
@@ -218,9 +247,10 @@ export const PROJECTS: ProjectItem[] = [
       "Adaptive traffic signal control",
     ],
     visualType: "traffic",
-    architectureImage: "/images/projects/smart-traffic-architecture.png",
-    architectureImageAlt:
-      "End-to-end system architecture diagram for Smart Traffic Management System showing YOLOv8 detection, DeepSORT tracking, traffic analytics, and adaptive signal control",
+    previewImage: "/images/projects/smart-traffic-architecture.png",
+    previewImageAlt:
+      "End-to-end system architecture diagram for Smart Traffic Management System showing YOLOv8 detection, DeepSORT tracking, traffic analytics, and DCQF-TSC adaptive signal control",
+    previewImageLabel: "Verified System Architecture",
     githubUrl: "https://github.com/Trisharawat05/smart-traffic-management",
   },
   {
@@ -231,9 +261,11 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       "A data science project focused on identifying unusual vessel behaviour using AIS data.",
     problem:
-      "Raw maritime AIS telemetry streams contain noisy coordinates, missing intervals, and subtle speed or route deviations that are hard to spot manually.",
+      "Raw maritime AIS telemetry streams contain noisy coordinates, irregular reporting intervals, and subtle speed deviations that obscure anomalous vessel behaviour.",
+    personalContribution:
+      "Built the end-to-end Python data cleaning, feature engineering, statistical anomaly scoring, and Matplotlib visualization pipeline along with supporting FastAPI backend routes.",
     solution:
-      "Engineered a Python analytics pipeline using Pandas, NumPy, Matplotlib, and Scikit-learn to clean AIS records, derive kinematic features, analyze speed deviations, and surface statistical anomaly indicators.",
+      "Engineered a Python analytics workflow using Pandas, NumPy, Matplotlib, and Scikit-learn to preprocess AIS records, inspect Speed Over Ground patterns, and score behavioral anomalies.",
     technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn"],
     highlights: [
       "Data preprocessing",
@@ -243,6 +275,10 @@ export const PROJECTS: ProjectItem[] = [
       "Vessel behaviour analysis",
     ],
     visualType: "vessel",
+    previewImage: "/images/projects/vessel-sog-anomaly.png",
+    previewImageAlt:
+      "Matplotlib scatter plot from Vessel Anomaly Detection comparing Speed Over Ground against ML anomaly scores",
+    previewImageLabel: "Verified Analytics Output",
     githubUrl: "https://github.com/Trisharawat05/Vessel-Anomaly",
   },
   {
@@ -253,9 +289,11 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       "An AI-powered accessibility assistant designed to help visually impaired users understand their surroundings.",
     problem:
-      "Visually impaired users often need hands-free, immediate awareness of surrounding objects, printed text, and nearby obstacles without navigating complex visual menus.",
+      "Visually impaired users need immediate, hands-free awareness of nearby objects, printed text, and obstacles without relying on complex visual interfaces.",
+    personalContribution:
+      "Integrated YOLO object detection and OpenCV frame processing with Tesseract OCR text extraction, voice-command parsing, and Text-to-Speech feedback in Python.",
     solution:
-      "Integrated YOLO object detection and OpenCV scene processing with OCR text reading, voice command recognition, and Text-to-Speech audio guidance into an accessible Python assistant.",
+      "Combined real-time camera perception with Speech Recognition commands (`identify`, `read`, `navigate`) and spoken audio guidance into a unified assistive tool.",
     technologies: [
       "Python",
       "OpenCV",
@@ -280,9 +318,11 @@ export const PROJECTS: ProjectItem[] = [
     shortDescription:
       "An interactive digital experience showcasing medicinal plants through immersive 3D visualization.",
     problem:
-      "Traditional text-heavy botanical references make it difficult for learners to explore plant structure and medicinal properties interactively.",
+      "Static text-based botanical guides make it difficult for learners to inspect plant morphology and explore medicinal properties interactively.",
+    personalContribution:
+      "Developed the browser-based 3D Three.js scene, interactive plant exploration controls, and educational information layout using JavaScript, HTML, and CSS.",
     solution:
-      "Created a browser-based 3D exploration experience combining Three.js spatial rendering with structured educational content so users can inspect medicinal plants directly in the browser.",
+      "Created an interactive 3D web experience rendering medicinal plant specimens in Three.js paired with clean educational descriptions for direct browser exploration.",
     technologies: ["JavaScript", "Three.js", "HTML", "CSS"],
     highlights: [
       "Interactive plant exploration",
@@ -356,10 +396,92 @@ export const CREDENTIALS: CredentialItem[] = [
   },
 ];
 
-export const BUDGET_RANGES = [
-  "Under $300",
-  "$300 – $800",
-  "$800 – $2,000",
-  "$2,000+",
-  "Let's Discuss",
+export const PROCESS_STAGES: ProcessStage[] = [
+  {
+    step: "01",
+    title: "Discovery",
+    description:
+      "Understand the client's requirements, business goals, and expectations.",
+  },
+  {
+    step: "02",
+    title: "Planning",
+    description: "Define scope, deliverables, timeline, and pricing.",
+  },
+  {
+    step: "03",
+    title: "Development",
+    description: "Build, test, and refine the solution.",
+  },
+  {
+    step: "04",
+    title: "Delivery",
+    description: "Deliver the completed project and provide agreed support.",
+  },
+];
+
+export const WHY_WORK_WITH_ME: TrustItem[] = [
+  {
+    title: "Direct communication",
+    description:
+      "Work directly with the person writing your code—no middlemen, agency handoffs, or marketplace friction.",
+  },
+  {
+    title: "Responsive development",
+    description:
+      "Interfaces and applications engineered to work reliably across mobile, tablet, laptop, and desktop viewports.",
+  },
+  {
+    title: "Problem-solving approach",
+    description:
+      "Grounded in computer science fundamentals to break down messy business, data, or technical problems systematically.",
+  },
+  {
+    title: "Clean and maintainable code",
+    description:
+      "Structured TypeScript, React, and Python codebases that your team can understand, extend, and maintain.",
+  },
+  {
+    title: "Attention to detail",
+    description:
+      "Careful focus on edge cases, layout precision, accessibility, validation, and real-world usability.",
+  },
+  {
+    title: "Transparent project scope",
+    description:
+      "Clear deliverables, flexible milestone pricing for Indian and international clients, and honest progress updates.",
+  },
+  {
+    title: "Remote collaboration",
+    description:
+      "Based in India and structured for smooth asynchronous updates and calls across international time zones.",
+  },
+];
+
+export const INQUIRY_PROJECT_TYPES: InquiryProjectType[] = [
+  "Website Development",
+  "Landing Page Development",
+  "Website Redesign",
+  "Python Development",
+  "AI/ML Development",
+  "Data Analysis",
+  "Automation",
+  "Other",
+];
+
+export const BUDGET_OPTIONS = [
+  "Under ₹5,000",
+  "₹5,000–₹10,000",
+  "₹10,000–₹20,000",
+  "₹20,000–₹50,000",
+  "Above ₹50,000",
+  "International / Custom Budget",
+] as const;
+
+export const TIMELINE_OPTIONS = [
+  "Within 1 week",
+  "1–2 weeks",
+  "2–4 weeks",
+  "1–2 months",
+  "Flexible / Ongoing",
 ] as const;

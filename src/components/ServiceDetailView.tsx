@@ -82,7 +82,7 @@ export function ServiceDetailView({ service }: { service: FreelanceService }) {
               onClick={(e) => {
                 if (window.location.pathname === "/") {
                   e.preventDefault();
-                  discussProjectForService(service.title, service.id);
+                  discussProjectForService(service.inquiryType, service.id);
                 }
               }}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"

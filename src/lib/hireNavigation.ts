@@ -1,8 +1,11 @@
-import type { ServiceId } from "@/data/portfolio";
+import type { InquiryProjectType, ServiceId } from "@/data/portfolio";
 
 export const HIRE_SERVICE_EVENT = "trisha:select-hire-service";
 
-export function discussProjectForService(serviceTitle: string, serviceId?: ServiceId): void {
+export function discussProjectForService(
+  inquiryType: InquiryProjectType,
+  serviceId?: ServiceId
+): void {
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
@@ -13,7 +16,9 @@ export function discussProjectForService(serviceTitle: string, serviceId?: Servi
   window.history.replaceState({}, "", url.toString());
 
   window.dispatchEvent(
-    new CustomEvent<string>(HIRE_SERVICE_EVENT, { detail: serviceTitle })
+    new CustomEvent<InquiryProjectType>(HIRE_SERVICE_EVENT, {
+      detail: inquiryType,
+    })
   );
 
   const section = document.getElementById("hire");

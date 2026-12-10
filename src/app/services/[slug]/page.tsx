@@ -30,6 +30,9 @@ export async function generateMetadata({
   return {
     title: service.title,
     description: service.description,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
     openGraph: {
       title: `${service.title} — ${SITE_CONFIG.name}`,
       description: service.description,

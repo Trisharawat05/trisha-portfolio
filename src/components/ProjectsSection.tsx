@@ -18,7 +18,7 @@ export function ProjectsSection() {
           <SectionHeading
             eyebrow="Selected Work"
             title="Featured Projects & Case Studies"
-            description="Applied engineering across computer vision, maritime AIS data analytics, assistive AI, and interactive 3D web visualization."
+            description="Verified technical builds across computer vision, AIS data analytics, AI accessibility, and interactive 3D web visualization."
           />
 
           <Reveal delay={0.08}>
@@ -56,7 +56,13 @@ function ProjectCard({
         transition={{ duration: 0.2, ease: "easeOut" }}
         className="editorial-card group flex h-full flex-col overflow-hidden rounded-xl"
       >
-        <ProjectPreview type={project.visualType} title={project.title} />
+        <ProjectPreview
+          type={project.visualType}
+          title={project.title}
+          previewImage={project.previewImage}
+          previewImageAlt={project.previewImageAlt}
+          previewImageLabel={project.previewImageLabel}
+        />
 
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
           <div>
@@ -82,7 +88,7 @@ function ProjectCard({
               {project.shortDescription}
             </p>
 
-            {/* Problem & Solution */}
+            {/* Problem, Personal Contribution & Solution */}
             <div className="mt-5 space-y-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/70 p-4 text-xs leading-relaxed sm:text-[13px]">
               <p className="text-[var(--text-secondary)]">
                 <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-main)]">
@@ -90,15 +96,15 @@ function ProjectCard({
                 </span>
                 {project.problem}
               </p>
-              <p className="text-[var(--text-muted)]">
+              <p className="text-[var(--text-secondary)]">
                 <span className="font-mono font-semibold uppercase tracking-wider text-[var(--text-main)]">
-                  Solution:{" "}
+                  What I Built:{" "}
                 </span>
-                {project.solution}
+                {project.personalContribution}
               </p>
             </div>
 
-            {/* Key Highlights */}
+            {/* Key Capabilities */}
             <ul className="mt-5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {project.highlights.map((item) => (
                 <li
